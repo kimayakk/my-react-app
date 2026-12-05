@@ -6,7 +6,7 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
-
+  kimaya = "test";
   return (
     <>
       <h1>Coding step by step...  </h1>
