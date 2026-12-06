@@ -7,7 +7,7 @@ on:
       - dev
       - qa
 jobs:
-  first-job:
+  lint-job:
     runs-on: ubuntu-latest
     steps:
       - name: checkout
@@ -25,8 +25,38 @@ jobs:
       - name: run Eslint in app
         run: npm run lint
 
+  test-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      
+      - name: "setup node js in VM"
+        uses: actions/setup-node@v4
+        with: 
+          node-version: 24
+          cache: npm
+
+      - name: install dependency
+        run: npm ci
+
       - name: run test cases in app
         run: npm run test
+
+  build-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      
+      - name: "setup node js in VM"
+        uses: actions/setup-node@v4
+        with: 
+          node-version: 24
+          cache: npm
+
+      - name: install dependency
+        run: npm ci
 
       - name: make react build
         run: npm run build
