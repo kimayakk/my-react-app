@@ -46,6 +46,9 @@ jobs:
   build-job:
     needs: [lint-job,test-job]
     runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: "${{secrets.VERCEL_ORG_ID}}"
+      VERCEL_PROJECT_ID: "${{secrets.VERCEL_PROJECT_ID}}"
     steps:
       - name: checkout
         uses: actions/checkout@v4
@@ -79,4 +82,9 @@ jobs:
         run: npm install --global vercel
       - name: deployment on vercel
         run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
-
+  deployment-on-vercel-with-ready-build:
+    needs: [build-job]
+    runs-on: ubuntu latest
+    steps:
+      - name: deploy-build-created-in-build-job
+        run: vercel deploy dist --prod --yes --token="{{secrets.VERCEL_TOKEN}}"
