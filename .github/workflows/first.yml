@@ -87,4 +87,4 @@ jobs:
     runs-on: ubuntu latest
     steps:
       - name: deploy-build-created-in-build-job
-        run: vercel deploy dist --prod --yes --token="{{secrets.VERCEL_TOKEN}}"
+        run: vercel deploy dist --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
