@@ -94,4 +94,4 @@ jobs:
       - name: Install Vercel cli
         run: npm install --global vercel
       - name: deploy-build-created-in-build-job
-        run: vercel deploy dist --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
+        run: vercel deploy prebuilt --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
