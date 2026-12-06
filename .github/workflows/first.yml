@@ -62,6 +62,7 @@ jobs:
       - name: make react build
         run: npm run build
 
+
       - name: create artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -69,29 +70,26 @@ jobs:
           path: dist/
           retention-days: 15
 
-  deployment-job:
-    needs: [lint-job,test-job,build-job]
-    runs-on: ubuntu-latest
-    steps:
-      - name: checkout
-        uses: actions/checkout@v4
-      - name: Install Vercel cli
-        run: npm install --global vercel
-      - name: deployment on vercel
-        run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
-  # deployment-on-vercel-with-ready-build:
-  #   needs: [build-job]
+  # deployment-job:
+  #   needs: [lint-job,test-job,build-job]
   #   runs-on: ubuntu-latest
-  #   env:
-  #     VERCEL_ORG_ID: "${{secrets.VERCEL_ORG_ID}}"
-  #     VERCEL_PROJECT_ID: "${{secrets.VERCEL_PROJECT_ID}}"
   #   steps:
-  #     - name: Download Build Artifact
-  #       uses: actions/download-artifact@v4
-  #       with:
-  #         name: react-build
-  #         path: dist
+  #     - name: checkout
+  #       uses: actions/checkout@v4
   #     - name: Install Vercel cli
   #       run: npm install --global vercel
-  #     - name: deploy-build-created-in-build-job
-  #       run: vercel deploy dist --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
+  #     - name: deployment on vercel
+  #       run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
+
+  deployment-on-vercel-with-ready-build:
+    needs: [build-job]
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/download-artifact@v4
+      with:
+        name: react-build
+        path: dist
+
+    - run: npm install -g vercel
+
+    - run: vercel deploy dist --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
