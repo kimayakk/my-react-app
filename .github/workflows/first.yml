@@ -70,16 +70,25 @@ jobs:
           path: dist/
           retention-days: 15
 
-  # deployment-job:
-  #   needs: [lint-job,test-job,build-job]
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: checkout
-  #       uses: actions/checkout@v4
-  #     - name: Install Vercel cli
-  #       run: npm install --global vercel
-  #     - name: deployment on vercel
-  #       run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
+  deployment-job:
+    needs: [lint-job, test-job, build-job]
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+
+    - name: Install Vercel CLI
+      run: npm install -g vercel
+
+    - name: Deploy Source To Vercel
+      run: vercel --prod --yes --token="${{ secrets.VERCEL_TOKEN }}"
 
   deployment-on-vercel-with-ready-build:
     needs: [build-job]
